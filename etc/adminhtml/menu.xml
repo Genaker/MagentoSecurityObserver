@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Genaker_SecuritySave::security"
+             title="Security Save"
+             sortOrder="210"
+             module="Genaker_SecuritySave"
+             parent="Magento_Backend::system"
+             resource="Genaker_SecuritySave::security"/>
+        <add id="Genaker_SecuritySave::incident_log"
+             title="Incident Log"
+             sortOrder="10"
+             module="Genaker_SecuritySave"
+             action="genaker_securitysave/incident/index"
+             parent="Genaker_SecuritySave::security"
+             resource="Genaker_SecuritySave::incident_log"/>
+    </menu>
+</config>

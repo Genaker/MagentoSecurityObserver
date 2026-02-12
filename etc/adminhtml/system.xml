@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="genaker" sortOrder="998" translate="label">
+            <label>Genaker</label>
+        </tab>
+        <section id="genaker_securitysave" translate="label" type="text" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="0">
+            <label>Security Save</label>
+            <tab>genaker</tab>
+            <resource>Genaker_SecuritySave::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>General</label>
+                <field id="patterns" translate="label" type="textarea" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Patterns (JSON)</label>
+                    <backend_model>Genaker\SecuritySave\Model\Config\Backend\Patterns</backend_model>
+                    <comment><![CDATA[JSON to override/merge with di.xml patterns. Format: [{"name":"eval_atob","regex":"/eval\\s*\\(\\s*atob\\s*\\(/i"}]. Empty = use di defaults.]]></comment>
+                </field>
+                <field id="pattern_whitelist" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Pattern Whitelist</label>
+                    <backend_model>Genaker\SecuritySave\Model\Config\Backend\PatternWhitelist</backend_model>
+                    <comment><![CDATA[Comma-separated pattern names to ignore (e.g. eval_atob, javascript_url). Leave empty to log all matches.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
